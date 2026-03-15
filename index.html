@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch Lernen — Infirmière Puéricultrice</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2EC;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE6;
+  --border: rgba(60,50,30,0.12);
+  --border2: rgba(60,50,30,0.22);
+  --text: #1A1510;
+  --muted: #7A7060;
+  --accent: #2D5A3D;
+  --accent-light: #E8F2EB;
+  --accent2: #8B4513;
+  --accent2-light: #F5EDE3;
+  --blue: #1B4E8A;
+  --blue-light: #E6EEF8;
+  --gold: #C4862A;
+  --gold-light: #FBF3E4;
+  --red: #B83232;
+  --red-light: #FBEAEA;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+  background: var(--text);
+  color: #F5F2EC;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: -0.5px; }
+.logo span { color: var(--gold); }
+.header-meta { font-size: 12px; color: rgba(245,242,236,0.55); letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* LAYOUT */
+.app { display: flex; min-height: calc(100vh - 64px); }
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+.sidebar-section { padding: 0 1.25rem; margin-bottom: 1.5rem; }
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+  transition: all 0.15s;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--bg); color: var(--text); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 500; border-color: rgba(45,90,61,0.15); }
+.nav-icon { font-size: 16px; flex-shrink: 0; }
+
+.progress-mini { margin: 0 1.25rem 1.5rem; background: var(--surface2); border-radius: var(--radius); padding: 14px; }
+.progress-mini-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.progress-bar-wrap { background: var(--border); border-radius: 4px; height: 6px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.4s ease; }
+.progress-mini-stats { display: flex; justify-content: space-between; margin-top: 6px; }
+.progress-mini-stat { font-size: 11px; color: var(--muted); }
+.progress-mini-stat strong { color: var(--text); font-weight: 600; }
+
+/* MAIN */
+.main { flex: 1; overflow-y: auto; }
+
+/* SECTION PAGES */
+.page { display: none; padding: 2rem; max-width: 900px; }
+.page.active { display: block; }
+
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.5px;
+}
+.page-subtitle { color: var(--muted); font-size: 14px; margin-bottom: 2rem; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.card-title { font-weight: 600; font-size: 15px; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+
+/* GRID */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+/* PHASE CARDS */
+.phase-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  transition: box-shadow 0.2s;
+}
+.phase-card:hover { box-shadow: var(--shadow); }
+.phase-header-bar {
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.phase-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+.phase-title-text { font-weight: 600; font-size: 15px; }
+.phase-duration { margin-left: auto; font-size: 12px; color: var(--muted); }
+.phase-body { padding: 1.25rem 1.5rem; }
+.phase-modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+.module-mini { background: var(--surface2); border-radius: var(--radius); padding: 12px; font-size: 13px; }
+.module-mini-name { font-weight: 600; margin-bottom: 3px; font-size: 13px; }
+.module-mini-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.tag { font-size: 12px; padding: 3px 10px; border-radius: 20px; }
+.tag-q { background: var(--surface2); color: var(--muted); border: 1px solid var(--border2); }
+.tag-v { background: var(--blue-light); color: var(--blue); border: 1px solid rgba(27,78,138,0.2); }
+.tag-m { background: var(--accent-light); color: var(--accent); border: 1px solid rgba(45,90,61,0.2); }
+.milestone-box { background: var(--gold-light); border: 1px solid rgba(196,134,42,0.2); border-radius: var(--radius); padding: 12px 14px; font-size: 13px; color: #5C3A0A; margin-top: 1rem; }
+.milestone-box strong { font-weight: 600; }
+
+/* VOCAB PAGE */
+.vocab-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.vocab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.vocab-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.vocab-card:hover { border-color: var(--accent); background: var(--accent-light); }
+.vocab-card.known { border-color: var(--accent); background: var(--accent-light); }
+.vocab-card.known .vocab-de { color: var(--accent); }
+.vocab-de { font-weight: 600; font-size: 14px; }
+.vocab-art { font-size: 11px; color: var(--gold); font-weight: 600; }
+.vocab-fr { font-size: 13px; color: var(--muted); }
+.vocab-ex { font-size: 12px; color: var(--accent); font-style: italic; margin-top: 2px; }
+.vocab-check { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: all 0.15s; }
+.vocab-card.known .vocab-check { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* FLASHCARD */
+.flashcard-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.flashcard-scene { width: 100%; max-width: 500px; height: 260px; perspective: 1000px; cursor: pointer; }
+.flashcard-inner {
+  width: 100%; height: 100%;
+  transition: transform 0.6s cubic-bezier(.4,.2,.2,1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+.flashcard-scene.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.flashcard-front { background: var(--text); color: var(--bg); }
+.flashcard-back { background: var(--surface); transform: rotateY(180deg); }
+.fc-cat { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.5; margin-bottom: 0.75rem; }
+.fc-word { font-family: 'DM Serif Display', serif; font-size: 36px; margin-bottom: 0.5rem; }
+.fc-art { color: var(--gold); font-size: 14px; font-weight: 500; }
+.fc-hint { font-size: 13px; opacity: 0.6; margin-top: 0.5rem; }
+.fc-translation { font-size: 20px; font-weight: 500; color: var(--accent); margin-bottom: 0.5rem; }
+.fc-example { font-size: 13px; font-style: italic; color: var(--muted); }
+.fc-click { font-size: 12px; opacity: 0.4; margin-top: 1rem; }
+.fc-controls { display: flex; gap: 10px; }
+.btn {
+  padding: 10px 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn:hover { background: var(--surface2); }
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-primary:hover { background: #245033; }
+.btn-danger { background: var(--red-light); color: var(--red); border-color: rgba(184,50,50,0.2); }
+.btn-danger:hover { background: #f5d5d5; }
+.fc-progress { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.fc-dots { display: flex; gap: 4px; }
+.fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border2); transition: background 0.2s; }
+.fc-dot.done { background: var(--accent); }
+.fc-dot.current { background: var(--gold); }
+
+/* FILTER BAR */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--muted);
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-btn:hover { background: var(--surface2); color: var(--text); }
+.filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* GRAMMAR */
+.grammar-rule {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.grammar-rule-header {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.grammar-rule-header:hover { background: var(--surface2); }
+.grammar-rule-title { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.grammar-rule-body { padding: 0 18px 18px; border-top: 1px solid var(--border); display: none; }
+.grammar-rule.open .grammar-rule-body { display: block; }
+.grammar-rule-header .chevron { transition: transform 0.2s; color: var(--muted); }
+.grammar-rule.open .chevron { transform: rotate(180deg); }
+
+.table-small { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.table-small th { text-align: left; padding: 6px 10px; background: var(--surface2); font-weight: 600; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.table-small td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.table-small tr:last-child td { border-bottom: none; }
+.hl { color: var(--accent); font-weight: 600; }
+.hl-b { color: var(--blue); font-weight: 600; }
+.hl-g { color: var(--gold); font-weight: 600; }
+
+/* PLANNING */
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 1.5rem; }
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.day-card:hover { border-color: var(--accent); }
+.day-card.today { border-color: var(--accent); background: var(--accent-light); }
+.day-card.completed { border-color: var(--accent); background: var(--accent); color: white; }
+.day-card.completed .day-name { color: rgba(255,255,255,0.8); }
+.day-card.completed .day-activity { color: rgba(255,255,255,0.9); }
+.day-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 6px; }
+.day-icon { font-size: 18px; margin-bottom: 4px; }
+.day-activity { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+.streak-banner {
+  background: linear-gradient(135deg, var(--text) 0%, #2D3B2A 100%);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.streak-num { font-family: 'DM Serif Display', serif; font-size: 42px; color: var(--gold); line-height: 1; }
+.streak-label { font-size: 13px; opacity: 0.8; }
+.streak-title { font-size: 16px; font-weight: 500; }
+
+/* QUIZ */
+.quiz-wrap { max-width: 560px; }
+.quiz-question {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  margin-bottom: 1.5rem;
+  line-height: 1.3;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+.quiz-option {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border2);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+}
+.quiz-option:hover { border-color: var(--accent); background: var(--accent-light); }
+.quiz-option.correct { border-color: var(--accent); background: var(--accent); color: white; pointer-events: none; }
+.quiz-option.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); pointer-events: none; }
+.quiz-option.disabled { pointer-events: none; opacity: 0.6; }
+.quiz-feedback {
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  margin-bottom: 1rem;
+  display: none;
+}
+.quiz-feedback.correct-fb { background: var(--accent-light); border: 1px solid rgba(45,90,61,0.2); color: var(--accent); display: block; }
+.quiz-feedback.wrong-fb { background: var(--red-light); border: 1px solid rgba(184,50,50,0.2); color: var(--red); display: block; }
+.quiz-score { font-size: 13px; color: var(--muted); }
+.quiz-score strong { color: var(--text); }
+
+/* ROLEPLAYS */
+.roleplay-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.roleplay-header { padding: 1rem 1.25rem; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+.roleplay-icon { font-size: 22px; }
+.roleplay-title { font-weight: 600; font-size: 14px; }
+.roleplay-level { font-size: 11px; padding: 3px 9px; border-radius: 20px; margin-left: auto; }
+.roleplay-body { padding: 1rem 1.25rem; }
+.dialogue { display: flex; flex-direction: column; gap: 8px; }
+.dialogue-line { display: flex; gap: 10px; font-size: 13px; }
+.dialogue-speaker { font-weight: 600; font-size: 12px; min-width: 80px; padding-top: 2px; }
+.dialogue-speaker.nurse { color: var(--accent); }
+.dialogue-speaker.parent { color: var(--blue); }
+.dialogue-speaker.sys { color: var(--gold); }
+.dialogue-text { color: var(--text); }
+.dialogue-trans { color: var(--muted); font-style: italic; font-size: 12px; }
+
+/* STATS */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+.stat-num { font-family: 'DM Serif Display', serif; font-size: 32px; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 12px; color: var(--muted); }
+
+/* RESOURCES */
+.resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.resource-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; gap: 12px; align-items: flex-start; }
+.resource-icon { font-size: 24px; flex-shrink: 0; }
+.resource-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+.resource-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.resource-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-top: 6px; display: inline-block; }
+
+/* RESPONSIVE helpers */
+.divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+.note-box {
+  background: var(--blue-light);
+  border: 1px solid rgba(27,78,138,0.15);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--blue);
+  margin-top: 10px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Deutsch<span>Lernen</span></div>
+  <div class="header-meta">Infirmière Puéricultrice · Plan B1–B2</div>
+</header>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="progress-mini">
+      <div class="progress-mini-label">Progression globale</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="global-progress" style="width: 8%"></div>
+      </div>
+      <div class="progress-mini-stats">
+        <div class="progress-mini-stat">Mots : <strong id="known-count">0</strong>/200</div>
+        <div class="progress-mini-stat">Phase <strong id="current-phase">1</strong>/3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Navigation</div>
+    <div class="nav-item active" data-page="accueil">
+      <span class="nav-icon">🏠</span> Accueil & Plan
+    </div>
+    <div class="nav-item" data-page="vocabulaire">
+      <span class="nav-icon">📚</span> Vocabulaire
+    </div>
+    <div class="nav-item" data-page="flashcards">
+      <span class="nav-icon">🃏</span> Flashcards
+    </div>
+    <div class="nav-item" data-page="grammaire">
+      <span class="nav-icon">📐</span> Grammaire
+    </div>
+    <div class="nav-item" data-page="roleplays">
+      <span class="nav-icon">👶</span> Jeux de rôle
+    </div>
+    <div class="nav-item" data-page="quiz">
+      <span class="nav-icon">🎯</span> Quiz
+    </div>
+    <div class="nav-item" data-page="planning">
+      <span class="nav-icon">📅</span> Planning
+    </div>
+    <div class="nav-item" data-page="ressources">
+      <span class="nav-icon">🔗</span> Ressources
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-label">Contextes vocab</div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding-left:4px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--border2);flex-shrink:0;"></span>Quotidien
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--blue-light);border:1.5px solid rgba(27,78,138,0.3);flex-shrink:0;"></span>Voyage
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent-light);border:1.5px solid rgba(45,90,61,0.3);flex-shrink:0;"></span>Médical pédiatrique
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- PAGE ACCUEIL -->
+  <div class="page active" id="page-accueil">
+    <div class="page-title">Plan d'apprentissage</div>
+    <div class="page-subtitle">Allemand · Niveau B1–B2 · Quotidien · Voyage · Médical pédiatrique</div>
+
+    <!-- Phase 1 -->
+    <div class="phase-card">
+      <div class="phase-header-bar">
+        <div class="phase-badge" style="background:#EEEDFE;color:#3C3489;border:1px solid #AFA9EC;">Phase 1</div>
+        <div class="phase-title-text">Fondations — survie et communication de base</div>
+        <div class="phase-duration">Mois 1–2 · ~30 min/jour</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-modules">
+          <div class="module-mini">
+            <div class="module-mini-name">🔤 Phonétique allemande</div>
+            <div class="module-mini-desc">Umlauts (ä, ö, ü), ch, sch, ß — sons inexistants en français</div>
+          </div>
+          <div class="module-mini">
+            <div class="module-mini-name">💬 Phrases de survie</div>
+            <div class="module-mini-desc">Guten Tag, Wie geht's, Bitte, Danke, Entschuldigung</div>
+          </div>
+          <div class="module-mini">
+            <div class="module-mini-name">🧠 Genres & articles</div>
+            <div class="module-mini-desc">Der / Die / Das — la règle des 3 genres, les cas nominatif/accusatif</div>
+          </div>
+        </div>
+        <div class="tags-row">
+          <span class="tag tag-q">Se présenter</span>
+          <span class="tag tag-q">Famille</span>
+          <span class="tag tag-q">Corps humain (base)</span>
+          <span class="tag tag-q">Nombres & jours</span>
+          <span class="tag tag-v">Flughafen / Bahnhof</span>
+          <span class="tag tag-v">Hotel — arrivée</span>
+          <span class="tag tag-m">Schmerz (douleur)</span>
+          <span class="tag tag-m">Fieber (fièvre)</span>
+          <span class="tag tag-m">Körper (corps)</span>
+        </div>
+        <div class="milestone-box">
+          🎯 <strong>Objectif :</strong> Se présenter, donner son métier (Ich bin Kinderkrankenpflegerin), demander des informations simples. Vocabulaire actif : ~400 mots.
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="phase-header-bar">
+        <div class="phase-badge" style="background:#E1F5EE;color:#085041;border:1px solid #5DCAA5;">Phase 2</div>
+        <div class="phase-title-text">Consolidation — vie quotidienne & interactions réelles</div>
+        <div class="phase-duration">Mois 3–5 · ~45 min/jour</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-modules">
+          <div class="module-mini">
+            <div class="module-mini-name">🏠 Vie pratique</div>
+            <div class="module-mini-desc">Supermarché, restaurant, médecin, transports, banque en Allemagne</div>
+          </div>
+          <div class="module-mini">
+            <div class="module-mini-name">⏰ Passé & futur</div>
+            <div class="module-mini-desc">Perfekt, Präteritum (haben/sein), Futur I — raconter une situation</div>
+          </div>
+          <div class="module-mini">
+            <div class="module-mini-name">✈️ Scénarios voyage</div>
+            <div class="module-mini-desc">Réservations, urgences, réclamations, orientation en ville</div>
+          </div>
+        </div>
+        <div class="tags-row">
+          <span class="tag tag-q">Alimentation</span>
+          <span class="tag tag-q">Rendez-vous médical</span>
+          <span class="tag tag-q">Émotions & états</span>
+          <span class="tag tag-v">Zoll & Dokumente</span>
+          <span class="tag tag-v">Urgence médicale voyage</span>
+          <span class="tag tag-v">Notruf 112</span>
+          <span class="tag tag-m">Vitalzeichen (signes vitaux)</span>
+          <span class="tag tag-m">Medikamente</span>
+          <span class="tag tag-m">Säugling (nourrisson)</span>
+          <span class="tag tag-m">Parler aux parents</span>
+        </div>
+        <div class="milestone-box">
+          🎯 <strong>Objectif :</strong> Gérer un voyage en Allemagne seul·e. Tenir une conversation de 10 min. Expliquer des symptômes à un parent de patient. Vocabulaire actif : ~1 000 mots.
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="phase-header-bar">
+        <div class="phase-badge" style="background:#FAEEDA;color:#633806;border:1px solid #EF9F27;">Phase 3</div>
+        <div class="phase-title-text">Spécialisation — contexte professionnel pédiatrique</div>
+        <div class="phase-duration">Mois 6–9 · ~60 min/jour</div>
+      </div>
+      <div class="phase-body">
+        <div class="phase-modules">
+          <div class="module-mini">
+            <div class="module-mini-name">👶 Puériculture</div>
+            <div class="module-mini-desc">Nouveau-né, allaitement, vaccins, développement, courbes croissance</div>
+          </div>
+          <div class="module-mini">
+            <div class="module-mini-name">🏥 Hôpital</div>
+            <div class="module-mini-desc">Transmissions, ordonnances, protocoles, urgences, Übergabe (transmission)</div>
+          </div>
+          <div class="module-mini">
+            <div class="module-mini-name">🤝 Communication soignant</div>
+            <div class="module-mini-desc">Annonce, empathie, consentement éclairé, éducation parentale</div>
+          </div>
+        </div>
+        <div class="tags-row">
+          <span class="tag tag-m">Apgar-Score</span>
+          <span class="tag tag-m">Frühgeburt (prématurité)</span>
+          <span class="tag tag-m">Bronchitis, Otitis</span>
+          <span class="tag tag-m">Schmerzskala pédiatrique</span>
+          <span class="tag tag-m">Einverständnis (consentement)</span>
+          <span class="tag tag-m">Stillen (allaitement)</span>
+          <span class="tag tag-m">Impfung (vaccination)</span>
+          <span class="tag tag-v">Mission humanitaire</span>
+        </div>
+        <div class="milestone-box">
+          🎯 <strong>Objectif :</strong> Assurer des soins en autonomie, rédiger une Übergabe simple, expliquer un soin aux parents en allemand. Niveau B1–B2 atteint. Vocabulaire actif : ~2 000 mots.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE VOCABULAIRE -->
+  <div class="page" id="page-vocabulaire">
+    <div class="page-title">Vocabulaire</div>
+    <div class="page-subtitle">Cliquez sur un mot pour le marquer comme appris</div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterVocab('all', this)">Tout</button>
+      <button class="filter-btn" onclick="filterVocab('quotidien', this)">Quotidien</button>
+      <button class="filter-btn" onclick="filterVocab('voyage', this)">Voyage</button>
+      <button class="filter-btn" onclick="filterVocab('medical', this)">Médical</button>
+      <button class="filter-btn" onclick="filterVocab('unknown', this)">À apprendre</button>
+    </div>
+
+    <div id="vocab-list"></div>
+  </div>
+
+  <!-- PAGE FLASHCARDS -->
+  <div class="page" id="page-flashcards">
+    <div class="page-title">Flashcards</div>
+    <div class="page-subtitle">Cliquez sur la carte pour révéler la traduction</div>
+
+    <div class="filter-bar" style="margin-bottom:1.5rem;">
+      <button class="filter-btn active" onclick="setFCFilter('all', this)">Tout</button>
+      <button class="filter-btn" onclick="setFCFilter('quotidien', this)">Quotidien</button>
+      <button class="filter-btn" onclick="setFCFilter('voyage', this)">Voyage</button>
+      <button class="filter-btn" onclick="setFCFilter('medical', this)">Médical</button>
+    </div>
+
+    <div class="flashcard-wrap">
+      <div class="fc-progress">
+        <span id="fc-counter">Carte 1/20</span>
+        <div class="fc-dots" id="fc-dots"></div>
+      </div>
+
+      <div class="flashcard-scene" id="flashcard" onclick="flipCard()">
+        <div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <div class="fc-cat" id="fc-cat">MÉDICAL</div>
+            <div class="fc-word" id="fc-word">Fieber</div>
+            <div class="fc-art" id="fc-art">das</div>
+            <div class="fc-hint" id="fc-hint">Substantiv</div>
+            <div class="fc-click">Cliquez pour révéler ↓</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="fc-cat" id="fc-cat-b">MÉDICAL</div>
+            <div class="fc-translation" id="fc-translation">Fièvre</div>
+            <div class="fc-example" id="fc-example">„Das Kind hat hohes Fieber."</div>
+            <div class="fc-example" id="fc-example-fr" style="color:var(--muted);margin-top:4px;font-style:normal;font-size:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="btn btn-danger" onclick="rateCard(false)">❌ À revoir</button>
+        <button class="btn" onclick="prevCard()">← Précédent</button>
+        <button class="btn" onclick="nextCard()">Suivant →</button>
+        <button class="btn btn-primary" onclick="rateCard(true)">✓ Su</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE GRAMMAIRE -->
+  <div class="page" id="page-grammaire">
+    <div class="page-title">Grammaire allemande</div>
+    <div class="page-subtitle">Les points essentiels pour le niveau B1 — cliquez pour développer</div>
+
+    <div class="grammar-rule" id="gr1">
+      <div class="grammar-rule-header" onclick="toggleGrammar('gr1')">
+        <div class="grammar-rule-title">🚦 Les 3 genres : der, die, das</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="grammar-rule-body">
+        <p style="font-size:14px;margin:12px 0 8px;">En allemand, chaque nom a un genre (masculin, féminin, neutre). Il faut apprendre le genre avec le mot.</p>
+        <table class="table-small">
+          <tr><th>Genre</th><th>Article défini</th><th>Article indéfini</th><th>Exemple médical</th></tr>
+          <tr><td>Masculin</td><td class="hl">der</td><td>ein</td><td>der Arzt (le médecin)</td></tr>
+          <tr><td>Féminin</td><td class="hl-b">die</td><td>eine</td><td>die Schwester (l'infirmière)</td></tr>
+          <tr><td>Neutre</td><td class="hl-g">das</td><td>ein</td><td>das Kind (l'enfant)</td></tr>
+          <tr><td>Pluriel</td><td class="hl-b">die</td><td>—</td><td>die Kinder (les enfants)</td></tr>
+        </table>
+        <div class="note-box">💡 Astuce : Les mots en <strong>-ung, -heit, -keit, -schaft</strong> sont TOUJOURS féminins (die). Ex : die Behandlung (le traitement), die Gesundheit (la santé).</div>
+      </div>
+    </div>
+
+    <div class="grammar-rule" id="gr2">
+      <div class="grammar-rule-header" onclick="toggleGrammar('gr2')">
+        <div class="grammar-rule-title">📊 Les 4 cas (Kasus)</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="grammar-rule-body">
+        <p style="font-size:14px;margin:12px 0 8px;">Les articles changent selon la fonction du nom dans la phrase. Priorité aux cas 1 et 4 !</p>
+        <table class="table-small">
+          <tr><th>Cas</th><th>Rôle</th><th>der → ?</th><th>die → ?</th><th>das → ?</th></tr>
+          <tr><td><strong>Nominatif</strong></td><td>Sujet</td><td>der</td><td>die</td><td>das</td></tr>
+          <tr><td><strong>Akkusativ</strong></td><td>COD</td><td class="hl">den</td><td>die</td><td>das</td></tr>
+          <tr><td><strong>Dativ</strong></td><td>COI</td><td class="hl">dem</td><td class="hl">der</td><td class="hl">dem</td></tr>
+          <tr><td><strong>Genitiv</strong></td><td>Possession</td><td class="hl">des</td><td class="hl">der</td><td class="hl">des</td></tr>
+        </table>
+        <div class="note-box">💡 Exemple clinique : <em>Ich gebe <strong>dem</strong> Kind (Dativ) das Medikament (Akkusativ).</em> — Je donne le médicament à l'enfant.</div>
+      </div>
+    </div>
+
+    <div class="grammar-rule" id="gr3">
+      <div class="grammar-rule-header" onclick="toggleGrammar('gr3')">
+        <div class="grammar-rule-title">⏰ Les temps du passé : Perfekt & Präteritum</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="grammar-rule-body">
+        <p style="font-size:14px;margin:12px 0 8px;">Le <strong>Perfekt</strong> est utilisé à l'oral. Le <strong>Präteritum</strong> est surtout écrit (comptes-rendus médicaux).</p>
+        <table class="table-small">
+          <tr><th>Temps</th><th>Formation</th><th>Exemple médical</th></tr>
+          <tr><td>Perfekt</td><td>haben/sein + Partizip II</td><td>Das Kind <span class="hl">hat</span> Fieber <span class="hl">gehabt</span>.</td></tr>
+          <tr><td>Präteritum</td><td>Stem + endings</td><td>Das Kind <span class="hl">hatte</span> Fieber.</td></tr>
+        </table>
+        <table class="table-small" style="margin-top:10px;">
+          <tr><th>haben ou sein ?</th><th>Règle</th><th>Exemple</th></tr>
+          <tr><td>haben</td><td>Verbes transitifs + la plupart</td><td>Ich <span class="hl">habe</span> gemessen. (J'ai mesuré.)</td></tr>
+          <tr><td>sein</td><td>Mouvement, changement d'état</td><td>Das Baby <span class="hl">ist</span> eingeschlafen. (Le bébé s'est endormi.)</td></tr>
+        </table>
+        <div class="note-box">💡 Contexte Übergabe : <em>„Der Patient <strong>hat</strong> in der Nacht zweimal erbrochen. Die Temperatur <strong>war</strong> 38,7°C."</em></div>
+      </div>
+    </div>
+
+    <div class="grammar-rule" id="gr4">
+      <div class="grammar-rule-header" onclick="toggleGrammar('gr4')">
+        <div class="grammar-rule-title">🔢 L'ordre des mots en allemand</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="grammar-rule-body">
+        <p style="font-size:14px;margin:12px 0 8px;">Le verbe conjugué est TOUJOURS en 2e position dans une phrase principale.</p>
+        <table class="table-small">
+          <tr><th>Structure</th><th>Exemple</th></tr>
+          <tr><td>Sujet + Verbe + ...</td><td><span class="hl">Das Kind</span> <span class="hl-b">schläft</span> gut.</td></tr>
+          <tr><td>Adverbe + Verbe + Sujet</td><td><span class="hl">Heute</span> <span class="hl-b">schläft</span> <span class="hl">das Kind</span> gut.</td></tr>
+          <tr><td>Proposition subordonnée (dass, weil)</td><td>Ich denke, dass das Kind <span class="hl-b">schläft</span>. <em>(verbe à la fin)</em></td></tr>
+        </table>
+        <div class="note-box">💡 En médical : <em>„Ich erkläre Ihnen, dass wir Ihr Kind <strong>beobachten</strong> werden."</em> — Je vous explique que nous allons surveiller votre enfant.</div>
+      </div>
+    </div>
+
+    <div class="grammar-rule" id="gr5">
+      <div class="grammar-rule-header" onclick="toggleGrammar('gr5')">
+        <div class="grammar-rule-title">🤝 Formules de politesse médicale</div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="grammar-rule-body">
+        <p style="font-size:14px;margin:12px 0 8px;">En allemand médical, on vouvoie toujours (Sie). Les formules clés :</p>
+        <table class="table-small">
+          <tr><th>Contexte</th><th>Formule allemande</th><th>Traduction</th></tr>
+          <tr><td>Accueil</td><td>Guten Tag, ich bin Schwester [Prénom].</td><td>Bonjour, je suis l'infirmière [Prénom].</td></tr>
+          <tr><td>Expliquer un soin</td><td>Ich werde jetzt... erklären.</td><td>Je vais maintenant expliquer...</td></tr>
+          <tr><td>Rassurer</td><td>Das ist ganz normal. Machen Sie sich keine Sorgen.</td><td>C'est tout à fait normal. Ne vous inquiétez pas.</td></tr>
+          <tr><td>Consentement</td><td>Sind Sie damit einverstanden?</td><td>Êtes-vous d'accord ?</td></tr>
+          <tr><td>Douleur</td><td>Hat Ihr Kind Schmerzen? Wo tut es weh?</td><td>Votre enfant a-t-il mal ? Où est-ce que ça fait mal ?</td></tr>
+          <tr><td>Urgence</td><td>Ich rufe sofort den Arzt.</td><td>J'appelle immédiatement le médecin.</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE ROLEPLAYS -->
+  <div class="page" id="page-roleplays">
+    <div class="page-title">Jeux de rôle cliniques</div>
+    <div class="page-subtitle">Dialogues à pratiquer — infirmière puéricultrice en contexte germanophone</div>
+
+    <div class="roleplay-card">
+      <div class="roleplay-header">
+        <div class="roleplay-icon">🍼</div>
+        <div>
+          <div class="roleplay-title">Consultation nourrisson — premiers jours de vie</div>
+          <div style="font-size:12px;color:var(--muted);">Accueil, prise en charge, Apgar, allaitement</div>
+        </div>
+        <div class="roleplay-level" style="background:var(--accent-light);color:var(--accent);">Phase 2</div>
+      </div>
+      <div class="roleplay-body">
+        <div class="dialogue">
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Schwester</span>
+            <div>
+              <div class="dialogue-text">Guten Morgen, Frau Müller. Ich bin Schwester Marie. Wie geht es Ihnen und dem kleinen Paul?</div>
+              <div class="dialogue-trans">Bonjour, Mme Müller. Je suis l'infirmière Marie. Comment allez-vous, vous et le petit Paul ?</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker parent">Mutter</span>
+            <div>
+              <div class="dialogue-text">Guten Morgen. Er schläft viel, aber ich mache mir Sorgen ums Stillen.</div>
+              <div class="dialogue-trans">Bonjour. Il dort beaucoup, mais je m'inquiète pour l'allaitement.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Schwester</span>
+            <div>
+              <div class="dialogue-text">Das ist ganz normal in den ersten Tagen. Neugeborene schlafen oft 16 bis 18 Stunden pro Tag. Haben Sie Probleme beim Anlegen?</div>
+              <div class="dialogue-trans">C'est tout à fait normal dans les premiers jours. Les nouveau-nés dorment souvent 16 à 18 heures par jour. Avez-vous des difficultés à mettre bébé au sein ?</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker parent">Mutter</span>
+            <div>
+              <div class="dialogue-text">Er nimmt die Brust nicht gut an. Es tut mir weh.</div>
+              <div class="dialogue-trans">Il ne prend pas bien le sein. J'ai mal.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Schwester</span>
+            <div>
+              <div class="dialogue-text">Ich zeige Ihnen jetzt eine bessere Position. Darf ich Sie berühren? — Gut, so versuchen wir die Wiegehaltung. Das Baby muss den ganzen Warzenhof im Mund haben.</div>
+              <div class="dialogue-trans">Je vais vous montrer une meilleure position. Puis-je vous toucher ? — Bien, essayons la position berceau. Le bébé doit avoir toute l'aréole dans la bouche.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 14px;background:var(--gold-light);border-radius:var(--radius);font-size:13px;color:#5C3A0A;">
+          📝 <strong>Vocabulaire clé :</strong> stillen (allaiter), anlegen (mettre au sein), die Brust (le sein), der Warzenhof (l'aréole), die Wiegehaltung (position berceau), das Neugeborene (le nouveau-né)
+        </div>
+      </div>
+    </div>
+
+    <div class="roleplay-card">
+      <div class="roleplay-header">
+        <div class="roleplay-icon">🌡️</div>
+        <div>
+          <div class="roleplay-title">Fièvre chez l'enfant — urgences pédiatriques</div>
+          <div style="font-size:12px;color:var(--muted);">Anamnèse, évaluation, explication du traitement</div>
+        </div>
+        <div class="roleplay-level" style="background:var(--red-light);color:var(--red);">Phase 2–3</div>
+      </div>
+      <div class="roleplay-body">
+        <div class="dialogue">
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Schwester</span>
+            <div>
+              <div class="dialogue-text">Guten Tag. Was führt Sie heute zu uns? Wie alt ist Ihr Kind?</div>
+              <div class="dialogue-trans">Bonjour. Qu'est-ce qui vous amène aujourd'hui ? Quel âge a votre enfant ?</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker parent">Vater</span>
+            <div>
+              <div class="dialogue-text">Lena ist zwei Jahre alt. Sie hat seit gestern Abend hohes Fieber — 39,8 Grad. Sie will nichts trinken.</div>
+              <div class="dialogue-trans">Lena a deux ans. Elle a de la fièvre depuis hier soir — 39,8°. Elle ne veut rien boire.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Schwester</span>
+            <div>
+              <div class="dialogue-text">Ich verstehe. Ich messe jetzt die Temperatur und den Sauerstoffgehalt. Hat sie Husten oder Durchfall? Hat sie Ausschlag?</div>
+              <div class="dialogue-trans">Je comprends. Je vais mesurer la température et la saturation en oxygène. A-t-elle de la toux ou de la diarrhée ? A-t-elle des éruptions cutanées ?</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker parent">Vater</span>
+            <div>
+              <div class="dialogue-text">Sie hustet ein bisschen. Keinen Ausschlag.</div>
+              <div class="dialogue-trans">Elle tousse un peu. Pas d'éruption.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Schwester</span>
+            <div>
+              <div class="dialogue-text">Die Sättigung ist 97%, das ist gut. Wir geben ihr jetzt Paracetamol als Zäpfchen. Ich erkläre Ihnen die Dosierung. Wichtig ist, dass sie viel trinkt — Wasser oder Tee.</div>
+              <div class="dialogue-trans">La saturation est à 97%, c'est bien. Nous allons lui donner du paracétamol en suppositoire. Je vais vous expliquer le dosage. Il est important qu'elle boive beaucoup — eau ou thé.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 14px;background:var(--gold-light);border-radius:var(--radius);font-size:13px;color:#5C3A0A;">
+          📝 <strong>Vocabulaire clé :</strong> das Fieber (la fièvre), der Husten (la toux), der Ausschlag (l'éruption), die Sättigung (la saturation), das Zäpfchen (le suppositoire), die Dosierung (le dosage), der Durchfall (la diarrhée)
+        </div>
+      </div>
+    </div>
+
+    <div class="roleplay-card">
+      <div class="roleplay-header">
+        <div class="roleplay-icon">✈️</div>
+        <div>
+          <div class="roleplay-title">En voyage — urgence médicale à l'étranger</div>
+          <div style="font-size:12px;color:var(--muted);">Appeler les secours, se faire comprendre dans un hôpital allemand</div>
+        </div>
+        <div class="roleplay-level" style="background:var(--blue-light);color:var(--blue);">Phase 2</div>
+      </div>
+      <div class="roleplay-body">
+        <div class="dialogue">
+          <div class="dialogue-line">
+            <span class="dialogue-speaker sys">Situation</span>
+            <div>
+              <div class="dialogue-text">Vous êtes en voyage à Berlin. Vous appelez le 112 (Notruf).</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker parent">Notruf</span>
+            <div>
+              <div class="dialogue-text">Notruf 112, was ist passiert?</div>
+              <div class="dialogue-trans">Urgences 112, que s'est-il passé ?</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Vous</span>
+            <div>
+              <div class="dialogue-text">Ich bin Krankenschwester aus Frankreich. Mein Name ist Marie Dupont. Eine Frau ist ohnmächtig geworden. Adresse: Unter den Linden 42, Berlin.</div>
+              <div class="dialogue-trans">Je suis infirmière de France. Je m'appelle Marie Dupont. Une femme a perdu connaissance. Adresse : Unter den Linden 42, Berlin.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker parent">Notruf</span>
+            <div>
+              <div class="dialogue-text">Atmet sie? Hat sie einen Puls?</div>
+              <div class="dialogue-trans">Respire-t-elle ? A-t-elle un pouls ?</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Vous</span>
+            <div>
+              <div class="dialogue-text">Ja, sie atmet, der Puls ist schwach aber regelmäßig. Ich führe Seitenlage durch. Bitte schicken Sie einen Krankenwagen.</div>
+              <div class="dialogue-trans">Oui, elle respire, le pouls est faible mais régulier. Je mets en position latérale de sécurité. Envoyez une ambulance s'il vous plaît.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 14px;background:var(--blue-light);border-radius:var(--radius);font-size:13px;color:var(--blue);border:1px solid rgba(27,78,138,0.15);">
+          📝 <strong>Vocabulaire urgences :</strong> ohnmächtig (inconscient), atmen (respirer), der Puls (le pouls), schwach (faible), die Seitenlage (PLS), der Krankenwagen (ambulance), Erste Hilfe (premiers secours)
+        </div>
+      </div>
+    </div>
+
+    <div class="roleplay-card">
+      <div class="roleplay-header">
+        <div class="roleplay-icon">📋</div>
+        <div>
+          <div class="roleplay-title">Übergabe — transmission d'équipe</div>
+          <div style="font-size:12px;color:var(--muted);">Passation de service, rapport clinique oral</div>
+        </div>
+        <div class="roleplay-level" style="background:var(--gold-light);color:var(--accent2);">Phase 3</div>
+      </div>
+      <div class="roleplay-body">
+        <div class="dialogue">
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Übergabe</span>
+            <div>
+              <div class="dialogue-text">Ich übergebe jetzt Patient Nummer 4, Zimmer 12: Noah, 3 Monate alt, aufgenommen wegen Bronchiolitis.</div>
+              <div class="dialogue-trans">Je transmets maintenant le patient n°4, chambre 12 : Noah, 3 mois, admis pour bronchiolite.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Übergabe</span>
+            <div>
+              <div class="dialogue-text">Vitalzeichen stabil: Temperatur 37,2, Sättigung 96% unter 1 Liter Sauerstoff. Er hat in der Nacht zweimal erbrochen. Nahrungsaufnahme schlecht — nur 50ml pro Mahlzeit.</div>
+              <div class="dialogue-trans">Signes vitaux stables : température 37,2, saturation 96% sous 1 litre d'oxygène. Il a vomi deux fois dans la nuit. Prise alimentaire mauvaise — seulement 50ml par repas.</div>
+            </div>
+          </div>
+          <div class="dialogue-line">
+            <span class="dialogue-speaker nurse">Übergabe</span>
+            <div>
+              <div class="dialogue-text">Die Eltern sind besorgt und brauchen Unterstützung. Geplant: Kinderarztvisite um 10 Uhr, Physiotherapie um 14 Uhr. Besonderheiten: keine Allergien, gestillt.</div>
+              <div class="dialogue-trans">Les parents sont inquiets et ont besoin de soutien. Prévu : visite pédiatre à 10h, kinésithérapie à 14h. Particularités : pas d'allergies, allaité.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:10px 14px;background:var(--gold-light);border-radius:var(--radius);font-size:13px;color:#5C3A0A;">
+          📝 <strong>Vocabulaire Übergabe :</strong> übergeben (transmettre), aufgenommen (admis), erbrochen (vomi), die Nahrungsaufnahme (prise alimentaire), besorgt (inquiet), geplant (prévu), die Besonderheiten (particularités)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE QUIZ -->
+  <div class="page" id="page-quiz">
+    <div class="page-title">Quiz</div>
+    <div class="page-subtitle">Testez vos connaissances — vocabulaire médical et quotidien</div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setQuizFilter('all', this)">Tout</button>
+      <button class="filter-btn" onclick="setQuizFilter('quotidien', this)">Quotidien</button>
+      <button class="filter-btn" onclick="setQuizFilter('voyage', this)">Voyage</button>
+      <button class="filter-btn" onclick="setQuizFilter('medical', this)">Médical</button>
+    </div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-score" style="margin-bottom:1rem;">Score : <strong id="quiz-score">0</strong> / <span id="quiz-total">0</span> — Question <strong id="quiz-num">1</strong></div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">Question suivante →</button>
+        <button class="btn" onclick="restartQuiz()">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE PLANNING -->
+  <div class="page" id="page-planning">
+    <div class="page-title">Planning hebdomadaire</div>
+    <div class="page-subtitle">Votre programme de la semaine — cliquez pour marquer une journée comme faite</div>
+
+    <div class="streak-banner">
+      <div>
+        <div class="streak-num" id="streak-num">0</div>
+        <div class="streak-label">jours consécutifs</div>
+      </div>
+      <div>
+        <div class="streak-title">🔥 Série en cours</div>
+        <div class="streak-label" style="margin-top:4px;">Continuez chaque jour pour maintenir votre série !</div>
+      </div>
+    </div>
+
+    <div class="week-grid" id="week-grid"></div>
+
+    <div class="card">
+      <div class="card-title">📋 Programme type hebdomadaire</div>
+      <table class="table-small">
+        <tr><th>Jour</th><th>Activité principale</th><th>Durée</th><th>Exemples concrets</th></tr>
+        <tr><td>Lundi</td><td>📐 Grammaire + exercices</td><td>30–45 min</td><td>Articles der/die/das, conjugaisons, exercices écrits</td></tr>
+        <tr><td>Mardi</td><td>👂 Écoute active</td><td>30 min</td><td>Podcast "Langsam gesprochene Nachrichten" DW, série médicale en VO</td></tr>
+        <tr><td>Mercredi</td><td>📚 Vocabulaire médical</td><td>30 min</td><td>Flashcards Anki, 20 nouveaux mots médicaux</td></tr>
+        <tr><td>Jeudi</td><td>💬 Conversation tandem</td><td>30–45 min</td><td>HelloTalk, iTalki avec locuteur natif allemand</td></tr>
+        <tr><td>Vendredi</td><td>👶 Jeu de rôle clinique</td><td>30 min</td><td>Simulation consultation, transmission Übergabe</td></tr>
+        <tr><td>Samedi</td><td>📖 Lecture</td><td>20–30 min</td><td>Article médical OMS en allemand, magazine Spiegel simplifié</td></tr>
+        <tr><td>Dimanche</td><td>🎬 Révision libre</td><td>1h</td><td>Film/série allemand, révision flashcards, Duolingo</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGE RESSOURCES -->
+  <div class="page" id="page-ressources">
+    <div class="page-title">Ressources recommandées</div>
+    <div class="page-subtitle">Sélection pour l'allemand médical et le quotidien</div>
+
+    <div style="margin-bottom:1rem;">
+      <div class="vocab-category">🖥️ Apprentissage général</div>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="resource-icon">🃏</div>
+          <div>
+            <div class="resource-name">Anki</div>
+            <div class="resource-desc">Flashcards avec répétition espacée. Téléchargez le deck "Deutsch Medizin" sur AnkiWeb. Gratuit sur PC.</div>
+            <div class="resource-badge" style="background:var(--accent-light);color:var(--accent);">Essentiel · Gratuit</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🦆</div>
+          <div>
+            <div class="resource-name">Duolingo Allemand</div>
+            <div class="resource-desc">Idéal pour maintenir une habitude quotidienne. 10 min/jour pour la régularité.</div>
+            <div class="resource-badge" style="background:var(--accent-light);color:var(--accent);">Quotidien · Gratuit</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">👩‍🏫</div>
+          <div>
+            <div class="resource-name">iTalki</div>
+            <div class="resource-desc">Cours avec professeurs natifs allemands. Cherchez un prof spécialisé en "Deutsch für Pflegeberufe".</div>
+            <div class="resource-badge" style="background:var(--blue-light);color:var(--blue);">Conversation · Payant</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">💬</div>
+          <div>
+            <div class="resource-name">HelloTalk / Tandem</div>
+            <div class="resource-desc">Échange linguistique avec des germanophones. Précisez votre métier pour trouver des soignants.</div>
+            <div class="resource-badge" style="background:var(--accent-light);color:var(--accent);">Tandem · Gratuit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <div class="vocab-category">🏥 Allemand médical & pédiatrique</div>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="resource-icon">📗</div>
+          <div>
+            <div class="resource-name">Deutsch für Pflegeberufe</div>
+            <div class="resource-desc">Manuel de référence pour l'allemand des professions de santé. Scénarios cliniques, dialogues, vocabulaire spécialisé.</div>
+            <div class="resource-badge" style="background:var(--gold-light);color:var(--accent2);">Livre · ~25€</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🌍</div>
+          <div>
+            <div class="resource-name">OMS / WHO (allemand)</div>
+            <div class="resource-desc">Publications pédiatriques disponibles en allemand sur who.int — carnet de santé, vaccinations, nutrition.</div>
+            <div class="resource-badge" style="background:var(--accent-light);color:var(--accent);">Médical · Gratuit</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">📺</div>
+          <div>
+            <div class="resource-name">Deutsche Welle — Langsam</div>
+            <div class="resource-desc">Nachrichten lentement prononcées. dw.com/de/langsam-gesprochene-nachrichten — niveau A2–B1, idéal pour l'oreille.</div>
+            <div class="resource-badge" style="background:var(--blue-light);color:var(--blue);">Écoute · Gratuit</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">🎧</div>
+          <div>
+            <div class="resource-name">Podcast "Deutsch lernen"</div>
+            <div class="resource-desc">"Coffee Break German", "GermanPod101" pour la structure et la grammaire expliquées en contexte.</div>
+            <div class="resource-badge" style="background:var(--blue-light);color:var(--blue);">Podcast · Gratuit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="vocab-category">✈️ Voyage et immersion</div>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="resource-icon">🗺️</div>
+          <div>
+            <div class="resource-name">Goethe Institut</div>
+            <div class="resource-desc">Cours officiels en Allemagne ou en ligne. Préparation aux certifications TestDaF et Goethe-Zertifikat B1/B2.</div>
+            <div class="resource-badge" style="background:var(--gold-light);color:var(--accent2);">Certifié · Payant</div>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="resource-icon">📱</div>
+          <div>
+            <div class="resource-name">Google Translate offline</div>
+            <div class="resource-desc">Téléchargez le pack langue allemand pour une utilisation hors connexion. Indispensable en voyage.</div>
+            <div class="resource-badge" style="background:var(--accent-light);color:var(--accent);">Voyage · Gratuit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:1.5rem;">
+      💡 <strong>Conseil :</strong> Cherchez sur Facebook et LinkedIn des groupes comme <em>"Infirmières francophones en Allemagne"</em> ou <em>"Pflegekräfte français"</em> — des professionnels qui ont fait le même chemin peuvent vous partager leurs ressources et expériences.
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// =====================
+// DATA
+// =====================
+const vocabData = [
+  // QUOTIDIEN
+  { de: 'Guten Morgen', art: '', fr: 'Bonjour (matin)', ex: 'Guten Morgen, wie geht es Ihnen?', cat: 'quotidien' },
+  { de: 'Danke schön', art: '', fr: 'Merci beaucoup', ex: 'Danke schön für Ihre Hilfe.', cat: 'quotidien' },
+  { de: 'Entschuldigung', art: '', fr: 'Excusez-moi / Pardon', ex: 'Entschuldigung, wo ist die Apotheke?', cat: 'quotidien' },
+  { de: 'Ich bin Krankenschwester', art: '', fr: 'Je suis infirmière', ex: 'Ich bin Kinderkrankenschwester aus Frankreich.', cat: 'quotidien' },
+  { de: 'Wie alt sind Sie?', art: '', fr: 'Quel âge avez-vous ?', ex: 'Wie alt ist Ihr Kind?', cat: 'quotidien' },
+  { de: 'der Arzt', art: 'der', fr: 'Le médecin (H)', ex: 'Der Arzt kommt um 10 Uhr.', cat: 'quotidien' },
+  { de: 'die Ärztin', art: 'die', fr: 'Le médecin (F)', ex: 'Die Ärztin erklärt die Diagnose.', cat: 'quotidien' },
+  { de: 'das Krankenhaus', art: 'das', fr: 'L\'hôpital', ex: 'Das Krankenhaus ist sehr groß.', cat: 'quotidien' },
+  { de: 'die Apotheke', art: 'die', fr: 'La pharmacie', ex: 'Ich gehe zur Apotheke.', cat: 'quotidien' },
+  { de: 'Wo tut es weh?', art: '', fr: 'Où est-ce que ça fait mal ?', ex: 'Zeigen Sie mir, wo es wehtut.', cat: 'quotidien' },
+
+  // VOYAGE
+  { de: 'der Flughafen', art: 'der', fr: 'L\'aéroport', ex: 'Der Flughafen ist sehr weit.', cat: 'voyage' },
+  { de: 'der Reisepass', art: 'der', fr: 'Le passeport', ex: 'Haben Sie Ihren Reisepass dabei?', cat: 'voyage' },
+  { de: 'die Versicherung', art: 'die', fr: 'L\'assurance', ex: 'Ich habe eine europäische Versicherungskarte.', cat: 'voyage' },
+  { de: 'der Krankenwagen', art: 'der', fr: 'L\'ambulance', ex: 'Bitte rufen Sie einen Krankenwagen!', cat: 'voyage' },
+  { de: 'ohnmächtig', art: '', fr: 'Inconscient(e)', ex: 'Die Person ist ohnmächtig geworden.', cat: 'voyage' },
+  { de: 'die Notaufnahme', art: 'die', fr: 'Les urgences', ex: 'Wir müssen zur Notaufnahme.', cat: 'voyage' },
+  { de: 'Hilfe!', art: '', fr: 'Au secours !', ex: 'Hilfe! Ich brauche einen Arzt!', cat: 'voyage' },
+  { de: 'die Allergie', art: 'die', fr: 'L\'allergie', ex: 'Das Kind hat eine Penicillin-Allergie.', cat: 'voyage' },
+
+  // MÉDICAL
+  { de: 'das Fieber', art: 'das', fr: 'La fièvre', ex: 'Das Kind hat hohes Fieber.', cat: 'medical' },
+  { de: 'der Schmerz', art: 'der', fr: 'La douleur', ex: 'Haben Sie Schmerzen?', cat: 'medical' },
+  { de: 'das Neugeborene', art: 'das', fr: 'Le nouveau-né', ex: 'Das Neugeborene schläft viel.', cat: 'medical' },
+  { de: 'stillen', art: '', fr: 'Allaiter', ex: 'Möchten Sie stillen?', cat: 'medical' },
+  { de: 'der Säugling', art: 'der', fr: 'Le nourrisson', ex: 'Der Säugling wird alle 3 Stunden gefüttert.', cat: 'medical' },
+  { de: 'die Impfung', art: 'die', fr: 'La vaccination', ex: 'Die Impfung ist wichtig für das Kind.', cat: 'medical' },
+  { de: 'das Medikament', art: 'das', fr: 'Le médicament', ex: 'Das Medikament wird dreimal täglich gegeben.', cat: 'medical' },
+  { de: 'die Sättigung', art: 'die', fr: 'La saturation (SpO₂)', ex: 'Die Sättigung beträgt 98%.', cat: 'medical' },
+  { de: 'die Temperatur', art: 'die', fr: 'La température', ex: 'Ich messe die Temperatur rektal.', cat: 'medical' },
+  { de: 'das Zäpfchen', art: 'das', fr: 'Le suppositoire', ex: 'Wir geben ein Paracetamol-Zäpfchen.', cat: 'medical' },
+  { de: 'der Puls', art: 'der', fr: 'Le pouls', ex: 'Der Puls ist regelmäßig und kräftig.', cat: 'medical' },
+  { de: 'atmen', art: '', fr: 'Respirer', ex: 'Das Kind atmet schnell.', cat: 'medical' },
+  { de: 'die Übergabe', art: 'die', fr: 'La transmission', ex: 'Die Übergabe findet um 7 Uhr statt.', cat: 'medical' },
+  { de: 'die Bronchiolitis', art: 'die', fr: 'La bronchiolite', ex: 'Das Baby hat eine Bronchiolitis.', cat: 'medical' },
+  { de: 'erbrechen', art: '', fr: 'Vomir', ex: 'Das Kind hat zweimal erbrochen.', cat: 'medical' },
+  { de: 'die Seitenlage', art: 'die', fr: 'Position latérale (PLS)', ex: 'Bringen Sie die Person in Seitenlage.', cat: 'medical' },
+  { de: 'das Stillen', art: 'das', fr: 'L\'allaitement', ex: 'Das Stillen stärkt das Immunsystem.', cat: 'medical' },
+  { de: 'der Apgar-Score', art: 'der', fr: 'Le score d\'Apgar', ex: 'Der Apgar-Score ist 9 nach einer Minute.', cat: 'medical' },
+  { de: 'die Frühgeburt', art: 'die', fr: 'La prématurité', ex: 'Das Kind wurde als Frühgeburt geboren.', cat: 'medical' },
+  { de: 'besorgt', art: '', fr: 'Inquiet(ète)', ex: 'Die Eltern sind sehr besorgt.', cat: 'medical' },
+];
+
+let knownWords = JSON.parse(localStorage.getItem('knownWords') || '[]');
+
+function saveKnown() {
+  localStorage.setItem('knownWords', JSON.stringify(knownWords));
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = knownWords.length;
+  document.getElementById('known-count').textContent = count;
+  const pct = Math.min(100, Math.round((count / 200) * 100));
+  document.getElementById('global-progress').style.width = pct + '%';
+}
+
+// =====================
+// NAVIGATION
+// =====================
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+    const page = item.dataset.page;
+    document.getElementById('page-' + page).classList.add('active');
+    if (page === 'vocabulaire') renderVocab('all');
+    if (page === 'flashcards') initFlashcards();
+    if (page === 'quiz') initQuiz();
+    if (page === 'planning') renderPlanning();
+  });
+});
+
+// =====================
+// VOCABULARY
+// =====================
+let currentVocabFilter = 'all';
+
+function renderVocab(filter) {
+  currentVocabFilter = filter;
+  const container = document.getElementById('vocab-list');
+  container.innerHTML = '';
+
+  const groups = { quotidien: [], voyage: [], medical: [] };
+  const labels = { quotidien: '🏠 Quotidien', voyage: '✈️ Voyage', medical: '🏥 Médical pédiatrique' };
+
+  let items = vocabData;
+  if (filter === 'unknown') items = vocabData.filter(w => !knownWords.includes(w.de));
+  else if (filter !== 'all') items = vocabData.filter(w => w.cat === filter);
+
+  items.forEach(w => { if (groups[w.cat]) groups[w.cat].push(w); });
+
+  Object.keys(groups).forEach(cat => {
+    if (!groups[cat].length) return;
+    if (filter === 'all' || filter === cat || filter === 'unknown') {
+      const catDiv = document.createElement('div');
+      catDiv.className = 'vocab-category';
+      catDiv.innerHTML = labels[cat];
+      container.appendChild(catDiv);
+
+      const grid = document.createElement('div');
+      grid.className = 'vocab-grid';
+      groups[cat].forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'vocab-card' + (knownWords.includes(w.de) ? ' known' : '');
+        card.innerHTML = `
+          <div>
+            <div class="vocab-de">${w.de} <span class="vocab-art">${w.art}</span></div>
+            <div class="vocab-fr">${w.fr}</div>
+            <div class="vocab-ex">${w.ex}</div>
+          </div>
+          <div class="vocab-check">${knownWords.includes(w.de) ? '✓' : ''}</div>
+        `;
+        card.onclick = () => toggleKnown(w.de, card);
+        grid.appendChild(card);
+      });
+      container.appendChild(grid);
+    }
+  });
+}
+
+function toggleKnown(word, el) {
+  const idx = knownWords.indexOf(word);
+  if (idx === -1) {
+    knownWords.push(word);
+    el.classList.add('known');
+    el.querySelector('.vocab-check').textContent = '✓';
+  } else {
+    knownWords.splice(idx, 1);
+    el.classList.remove('known');
+    el.querySelector('.vocab-check').textContent = '';
+  }
+  saveKnown();
+}
+
+function filterVocab(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderVocab(filter);
+}
+
+// =====================
+// FLASHCARDS
+// =====================
+let fcIndex = 0;
+let fcFilter = 'all';
+let fcItems = [];
+let fcKnown = [];
+
+function setFCFilter(f, btn) {
+  document.querySelectorAll('#page-flashcards .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  fcFilter = f;
+  initFlashcards();
+}
+
+function initFlashcards() {
+  fcItems = fcFilter === 'all' ? [...vocabData] : vocabData.filter(w => w.cat === fcFilter);
+  fcItems = fcItems.sort(() => Math.random() - 0.5);
+  fcKnown = new Array(fcItems.length).fill(null);
+  fcIndex = 0;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderFC();
+}
+
+function renderFC() {
+  if (!fcItems.length) return;
+  const w = fcItems[fcIndex];
+  document.getElementById('fc-cat').textContent = w.cat.toUpperCase();
+  document.getElementById('fc-cat-b').textContent = w.cat.toUpperCase();
+  document.getElementById('fc-word').textContent = w.de;
+  document.getElementById('fc-art').textContent = w.art ? 'Article : ' + w.art : '';
+  document.getElementById('fc-hint').textContent = w.art ? 'Substantiv' : 'Ausdruck / Verb';
+  document.getElementById('fc-translation').textContent = w.fr;
+  document.getElementById('fc-example').textContent = '„' + w.ex + '"';
+  document.getElementById('fc-counter').textContent = `Carte ${fcIndex + 1}/${fcItems.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+
+  const dots = document.getElementById('fc-dots');
+  dots.innerHTML = '';
+  const show = Math.min(10, fcItems.length);
+  for (let i = 0; i < show; i++) {
+    const d = document.createElement('div');
+    d.className = 'fc-dot' + (i < fcIndex ? ' done' : i === fcIndex ? ' current' : '');
+    dots.appendChild(d);
+  }
+}
+
+function flipCard() {
+  document.getElementById('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  if (fcIndex < fcItems.length - 1) { fcIndex++; renderFC(); }
+}
+
+function prevCard() {
+  if (fcIndex > 0) { fcIndex--; renderFC(); }
+}
+
+function rateCard(known) {
+  fcKnown[fcIndex] = known;
+  if (known && !knownWords.includes(fcItems[fcIndex].de)) {
+    knownWords.push(fcItems[fcIndex].de);
+    saveKnown();
+  }
+  nextCard();
+}
+
+// =====================
+// GRAMMAR
+// =====================
+function toggleGrammar(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// =====================
+// QUIZ
+// =====================
+let quizItems = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizFilter = 'all';
+let quizAnswered = false;
+
+function setQuizFilter(f, btn) {
+  document.querySelectorAll('#page-quiz .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  quizFilter = f;
+  initQuiz();
+}
+
+function initQuiz() {
+  const pool = quizFilter === 'all' ? vocabData : vocabData.filter(w => w.cat === quizFilter);
+  quizItems = [...pool].sort(() => Math.random() - 0.5).slice(0, 15);
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  quizAnswered = false;
+  const w = quizItems[quizIndex];
+  document.getElementById('quiz-question').textContent = `Que signifie « ${w.de} » ?`;
+  document.getElementById('quiz-num').textContent = quizIndex + 1;
+  document.getElementById('quiz-total').textContent = quizItems.length;
+  document.getElementById('quiz-score').textContent = quizScore;
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-next-btn').style.display = 'none';
+
+  // 3 wrong answers
+  const pool = vocabData.filter(x => x.fr !== w.fr);
+  const wrongs = pool.sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.fr);
+  const options = [...wrongs, w.fr].sort(() => Math.random() - 0.5);
+
+  const container = document.getElementById('quiz-options');
+  container.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => answerQuiz(opt, w.fr, btn);
+    container.appendChild(btn);
+  });
+}
+
+function answerQuiz(chosen, correct, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const all = document.querySelectorAll('.quiz-option');
+  all.forEach(b => b.classList.add('disabled'));
+
+  const fb = document.getElementById('quiz-feedback');
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    document.getElementById('quiz-score').textContent = quizScore;
+    fb.className = 'quiz-feedback correct-fb';
+    fb.textContent = '✓ Correct ! ' + quizItems[quizIndex].ex;
+  } else {
+    btn.classList.add('wrong');
+    all.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    fb.className = 'quiz-feedback wrong-fb';
+    fb.textContent = '✗ Incorrect. La bonne réponse est : « ' + correct + ' »';
+  }
+
+  if (quizIndex < quizItems.length - 1) {
+    document.getElementById('quiz-next-btn').style.display = 'inline-block';
+  } else {
+    document.getElementById('quiz-feedback').textContent += ` | Quiz terminé ! Score final : ${quizScore}/${quizItems.length}`;
+  }
+}
+
+function nextQuestion() {
+  quizIndex++;
+  renderQuestion();
+}
+
+function restartQuiz() {
+  initQuiz();
+}
+
+// =====================
+// PLANNING
+// =====================
+const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+const dayIcons = ['📐', '👂', '📚', '💬', '👶', '📖', '🎬'];
+const dayActivities = ['Grammaire', 'Écoute active', 'Vocabulaire médical', 'Conversation tandem', 'Jeu de rôle', 'Lecture', 'Révision libre'];
+
+let completedDays = JSON.parse(localStorage.getItem('completedDays') || '[]');
+let streak = parseInt(localStorage.getItem('streak') || '0');
+
+function renderPlanning() {
+  const grid = document.getElementById('week-grid');
+  grid.innerHTML = '';
+  days.forEach((day, i) => {
+    const card = document.createElement('div');
+    const isCompleted = completedDays.includes(i);
+    card.className = 'day-card' + (isCompleted ? ' completed' : '');
+    card.innerHTML = `<div class="day-name">${day}</div><div class="day-icon">${dayIcons[i]}</div><div class="day-activity">${dayActivities[i]}</div>`;
+    card.onclick = () => toggleDay(i);
+    grid.appendChild(card);
+  });
+  document.getElementById('streak-num').textContent = completedDays.length;
+}
+
+function toggleDay(i) {
+  const idx = completedDays.indexOf(i);
+  if (idx === -1) completedDays.push(i);
+  else completedDays.splice(idx, 1);
+  localStorage.setItem('completedDays', JSON.stringify(completedDays));
+  renderPlanning();
+}
+
+// =====================
+// INIT
+// =====================
+updateProgress();
+initQuiz();
+initFlashcards();
+renderPlanning();
+</script>
+</body>
+</html>
